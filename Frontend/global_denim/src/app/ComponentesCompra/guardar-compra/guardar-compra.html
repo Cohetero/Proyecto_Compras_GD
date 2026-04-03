@@ -1,0 +1,73 @@
+<div class="card">
+    <div class="card-header text-center">
+        <h2>Guardar Compra</h2>
+    </div>
+    <div class="card-body">
+        <form>
+            <div class="mb-3">
+                <label for="exampleInput" class="form-label">Proveedor</label>
+                <input type="text" class="form-control" name="proveedor" id="proveedor" [(ngModel)]="compra.proveedor">
+            </div>
+            <div class="mb-3">
+                <label for="exampleInput" class="form-label">Fecha</label>
+                <input type="date" class="form-control" name="fecha" id="fecha" [(ngModel)]="compra.fecha">
+            </div>
+            <div class="mb-3">
+                <label for="exampleInput" class="form-label">Total</label>
+                <input type="number" class="form-control" name="total" id="total" [(ngModel)]="compra.total" disabled>
+            </div>
+            <table class="table text-center">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Eliminar</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let detalle of compra.listaCompras; let i=index">
+
+                        <td>
+                            <input type="number"
+                                class="form-control"
+                                [(ngModel)]="detalle.idProducto"
+                                name="producto{{i}}">
+                        </td>
+
+                        <td>
+                            <input type="number"
+                                class="form-control"
+                                [(ngModel)]="detalle.cantidad"
+                                name="cantidad{{i}}">
+                        </td>
+
+                        <td>
+                            <input type="number"
+                                class="form-control"
+                                [(ngModel)]="detalle.precioUnitario"
+                                name="precio{{i}}">
+                        </td>
+
+                        <td>
+                            <button
+                                type="button"
+                                class="btn btn-danger"
+                                (click)="eliminarDetalle(i)">
+                                X
+                            </button>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+            <button type="button" class="btn btn-primary" (click)="agregarDetalle()">Agregar Producto</button>
+            <br><br>
+            <button type="button" class="btn btn-primary" (click)="guardar()">Guardar</button>
+        </form>
+    </div>
+</div>

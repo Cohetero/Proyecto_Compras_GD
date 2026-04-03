@@ -1,0 +1,82 @@
+
+<div class="modal fade" id="modalCompra" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Detalle de la Compra</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-body" *ngIf="compra">
+                <p><strong>Proveedor: </strong>{{compra.proveedor}}</p>
+                <p><strong>Fecha: </strong>{{compra.fecha  | date:'dd/MM/yyyy'}}</p>
+                <p><strong>Total: </strong>{{compra.total}}</p>
+            </div>
+            <table class="table text-center">
+                <thead>
+                    <tr>
+                        <th>Id Detalle</th>
+                        <th>Id Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio Unitario</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (co of compra.listaCompras; track co.idDetalle){
+                        <tr>
+                            <th>{{co.idDetalle}}</th>
+                            <th>{{co.idProducto}}</th>
+                            <th>{{co.cantidad}}</th>
+                            <th>{{co.precioUnitario}}</th>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Tabla de Compras</h4>
+        <div class="d-flex gap-2">
+            <div class="input-group input-group-sm">
+                <input type="text" class="form-control" placeholder="Buscar Compra" [(ngModel)]="idBuscar">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCompra" (click)="buscarCompra()">Buscar</button>
+                <button type="button" class="btn btn-success" (click)="guardar()">Guardar</button>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <table class="table text-center">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Proveedor</th>
+                    <th>Fecha</th>
+                    <th>Total</th>
+                    <th>Editar</th>
+                    <th>Eliminar</th>
+                    <th>Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for(c of compras; track c.idCompra){
+                    <tr>
+                        <th>{{c.idCompra}}</th>
+                        <th>{{c.proveedor}}</th>
+                        <th>{{c.fecha | date:'dd/MM/yyyy'}}</th>
+                        <th>{{c.total}}</th>
+                        <th><button type="button" class="btn btn-warning" (click)="editar(c)">Editar</button></th>
+                        <th><button type="button" class="btn btn-danger" (click)="eliminar(c)">Eliminar</button></th>
+                        <th><button type="button" class="btn btn-info" data-bs-toggle="modal"  data-bs-target="#modalCompra" (click)="buscarDetalle(c)">Detalle</button></th>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
