@@ -16,7 +16,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.mx.Compras.dto.CompraTotal;
 import com.mx.Compras.dto.Respuesta;
+import com.mx.Compras.segiridadEntity.UsuarioSeguridad;
 import com.mx.Compras.service.CompraServicio;
+import com.mx.Compras.service.UserDetailsServiceSeguridad;
 
 @RestController
 @RequestMapping("compras")
@@ -24,6 +26,9 @@ import com.mx.Compras.service.CompraServicio;
 public class CompraController {
 	@Autowired
 	CompraServicio servicio;
+	
+	@Autowired
+	UserDetailsServiceSeguridad seguridad;
 	
 	@GetMapping("listar")
 	public ResponseEntity<List<CompraTotal>> listar(){
@@ -50,4 +55,8 @@ public class CompraController {
 		return servicio.buscar(id);
 	}
 	
+	@PostMapping("guardarUsuario")
+	public void guardar(@RequestBody UsuarioSeguridad user) {
+		seguridad.guardar(user);
+	}
 }
